@@ -4,9 +4,8 @@
 		"resolveJsonModule": true,
 		"esModuleInterop": true,
 		"strict": true,
-		"baseUrl": ".",
 		"paths": {
-			"@/*": ["src/*"]
+			"@/*": ["./src/*"]
 		},
 		"noUnusedLocals": true
 	},
