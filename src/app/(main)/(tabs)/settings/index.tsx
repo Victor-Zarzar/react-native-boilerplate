@@ -3,7 +3,7 @@ import { useColorScheme } from "nativewind";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Modal, Platform, Pressable, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, View } from "react-native";
 import { LanguagePicker } from "@/shared/components/language";
 import { Button } from "@/shared/components/ui/button";
 import { Icon } from "@/shared/components/ui/icon";
@@ -71,108 +71,118 @@ export default function Settings() {
 	}
 
 	return (
-		<View style={{ flex: 1, backgroundColor: colors.background }}>
-			<View className="flex-1 px-5 pt-6 gap-4">
-				<View className="gap-1">
-					<Text className="text-2xl font-bold">{t("settings.title")}</Text>
-					<Text className="text-sm text-muted-foreground">
-						{t("settings.subtitle")}
-					</Text>
+		<ScrollView
+			contentInsetAdjustmentBehavior="automatic"
+			style={{ flex: 1, backgroundColor: colors.background }}
+			contentContainerStyle={{
+				paddingHorizontal: 20,
+				paddingTop: 8,
+				paddingBottom: 24,
+				gap: 16,
+			}}
+		>
+			<View style={{ flex: 1, backgroundColor: colors.background }}>
+				<View className="flex-1 px-5 pt-6 gap-4">
+					<View className="gap-1">
+						<Text className="text-sm text-muted-foreground">
+							{t("settings.subtitle")}
+						</Text>
+					</View>
+
+					<Card
+						title={t("settings.appearance.title")}
+						description={t("settings.appearance.description")}
+					>
+						<View className="flex-row items-center justify-between">
+							<View className="gap-0.5">
+								<Text className="text-sm font-medium">{t("theme.label")}</Text>
+								<Text className="text-xs text-muted-foreground">
+									{t("theme.hint")}
+								</Text>
+							</View>
+
+							<ThemeToggle />
+						</View>
+					</Card>
+
+					<Card
+						title={t("settings.language.title")}
+						description={t("settings.language.description")}
+					>
+						<LanguagePicker showLabel={false} />
+						<Text className="text-xs text-muted-foreground">
+							{t("language.current", { lang: currentLangLabel })}
+						</Text>
+					</Card>
+
+					<Modal
+						visible={langModalOpen}
+						animationType="slide"
+						transparent
+						onRequestClose={() => setLangModalOpen(false)}
+					>
+						<Pressable
+							onPress={() => setLangModalOpen(false)}
+							className="flex-1 bg-black/40"
+						/>
+
+						<View className="absolute bottom-0 left-0 right-0 rounded-t-3xl bg-card p-5 border border-border">
+							<View className="gap-1">
+								<Text className="text-lg font-semibold">
+									{t("language.selectTitle")}
+								</Text>
+								<Text className="text-sm text-muted-foreground">
+									{t("language.selectSubtitle")}
+								</Text>
+							</View>
+
+							<View className="mt-4 gap-2">
+								{LANG_OPTIONS.map((opt) => {
+									const selected = i18n.language === opt.code;
+
+									return (
+										<Pressable
+											key={opt.code}
+											onPress={() => changeLanguage(opt.code)}
+											className={[
+												"rounded-2xl border px-4 py-3 flex-row items-center justify-between",
+												selected
+													? "border-primary bg-primary/10"
+													: "border-border",
+											].join(" ")}
+										>
+											<Text className="text-sm font-medium">
+												{t(opt.labelKey)}
+											</Text>
+											{selected ? (
+												<Text className="text-sm text-primary">
+													{t("common.selected")}
+												</Text>
+											) : (
+												<Text className="text-sm text-muted-foreground">
+													{opt.code}
+												</Text>
+											)}
+										</Pressable>
+									);
+								})}
+							</View>
+
+							<View className="mt-4">
+								<Button
+									variant="ghost"
+									onPress={() => setLangModalOpen(false)}
+									className="w-full rounded-2xl"
+								>
+									<Text>{t("common.close")}</Text>
+								</Button>
+							</View>
+
+							{Platform.OS === "ios" ? <View className="h-2" /> : null}
+						</View>
+					</Modal>
 				</View>
-
-				<Card
-					title={t("settings.appearance.title")}
-					description={t("settings.appearance.description")}
-				>
-					<View className="flex-row items-center justify-between">
-						<View className="gap-0.5">
-							<Text className="text-sm font-medium">{t("theme.label")}</Text>
-							<Text className="text-xs text-muted-foreground">
-								{t("theme.hint")}
-							</Text>
-						</View>
-
-						<ThemeToggle />
-					</View>
-				</Card>
-
-				<Card
-					title={t("settings.language.title")}
-					description={t("settings.language.description")}
-				>
-					<LanguagePicker showLabel={false} />
-					<Text className="text-xs text-muted-foreground">
-						{t("language.current", { lang: currentLangLabel })}
-					</Text>
-				</Card>
-
-				<Modal
-					visible={langModalOpen}
-					animationType="slide"
-					transparent
-					onRequestClose={() => setLangModalOpen(false)}
-				>
-					<Pressable
-						onPress={() => setLangModalOpen(false)}
-						className="flex-1 bg-black/40"
-					/>
-
-					<View className="absolute bottom-0 left-0 right-0 rounded-t-3xl bg-card p-5 border border-border">
-						<View className="gap-1">
-							<Text className="text-lg font-semibold">
-								{t("language.selectTitle")}
-							</Text>
-							<Text className="text-sm text-muted-foreground">
-								{t("language.selectSubtitle")}
-							</Text>
-						</View>
-
-						<View className="mt-4 gap-2">
-							{LANG_OPTIONS.map((opt) => {
-								const selected = i18n.language === opt.code;
-
-								return (
-									<Pressable
-										key={opt.code}
-										onPress={() => changeLanguage(opt.code)}
-										className={[
-											"rounded-2xl border px-4 py-3 flex-row items-center justify-between",
-											selected
-												? "border-primary bg-primary/10"
-												: "border-border",
-										].join(" ")}
-									>
-										<Text className="text-sm font-medium">
-											{t(opt.labelKey)}
-										</Text>
-										{selected ? (
-											<Text className="text-sm text-primary">
-												{t("common.selected")}
-											</Text>
-										) : (
-											<Text className="text-sm text-muted-foreground">
-												{opt.code}
-											</Text>
-										)}
-									</Pressable>
-								);
-							})}
-						</View>
-
-						<View className="mt-4">
-							<Button
-								variant="ghost"
-								onPress={() => setLangModalOpen(false)}
-								className="w-full rounded-2xl"
-							>
-								<Text>{t("common.close")}</Text>
-							</Button>
-						</View>
-
-						{Platform.OS === "ios" ? <View className="h-2" /> : null}
-					</View>
-				</Modal>
 			</View>
-		</View>
+		</ScrollView>
 	);
 }

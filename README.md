@@ -84,6 +84,7 @@ npm run dev
 </h2>
 
 Before starting, ensure you have:
+
 - Node.js (v24+)
 - npm or Bun
 - Expo CLI
@@ -135,6 +136,7 @@ npm run dev
 ```
 
 Open the app:
+
 - Press `i` → iOS Simulator
 - Press `a` → Android Emulator
 - Press `w` → Web
