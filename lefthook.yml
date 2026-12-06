@@ -1,0 +1,16 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: lint
+      glob: "*.{js,jsx,ts,tsx,json}"
+      run: bunx biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    - name: typecheck
+      run: bun run typecheck
+    - name: unit
+      run: bun run test:unit
+
+pre-push:
+  jobs:
+    - name: check
+      run: bun run check:commit

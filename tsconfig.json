@@ -4,9 +4,10 @@
 		"resolveJsonModule": true,
 		"esModuleInterop": true,
 		"strict": true,
-		"baseUrl": ".",
+		"noUncheckedSideEffectImports": false,
+		"types": ["bun", "react-native"],
 		"paths": {
-			"@/*": ["src/*"]
+			"@/*": ["./src/*"]
 		},
 		"noUnusedLocals": true
 	},
