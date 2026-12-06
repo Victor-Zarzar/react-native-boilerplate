@@ -1,0 +1,54 @@
+name: Main CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "**"
+      - "!**.md"
+      - "!LICENSE"
+      - "!.editorconfig"
+      - "!.vscode/**"
+      - "!.cursor/**"
+      - "!.github/**"
+      - ".github/workflows/**"
+      - ".github/actions/**"
+      - "!content/**"
+      - "!public/**"
+
+  pull_request:
+    branches: [main]
+    paths:
+      - "**"
+      - "!**.md"
+      - "!LICENSE"
+      - "!.editorconfig"
+      - "!.vscode/**"
+      - "!.cursor/**"
+      - "!.github/**"
+      - ".github/workflows/**"
+      - ".github/actions/**"
+      - "!content/**"
+      - "!public/**"
+
+jobs:
+  build:
+    name: Bun CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup project
+        uses: ./.github/actions/setup-project
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Tests
+        run: bun run test:unit
