@@ -21,9 +21,13 @@
 		"format": "biome format . --write",
 		"typecheck": "tsc --noEmit",
 		"test": "bun test",
+		"test:unit": "bun test tests/units",
+		"check": "bun run typecheck && bun run lint",
+		"check:commit": "bun run check && bun run test:unit",
 		"upgrade-deps": "bunx expo install --fix",
 		"update-deps": "bun update",
-		"update-latest": "bun update --latest"
+		"update-latest": "bun update --latest",
+		"prepare": "lefthook install"
 	},
 	"dependencies": {
 		"@expo/metro-runtime": "~58.0.18",
@@ -66,6 +70,7 @@
 		"@biomejs/biome": "^2.6.10",
 		"@types/bun": "^1.4.5",
 		"@types/react": "~19.3.3",
+		"lefthook": "^2.2.4",
 		"typescript": "~6.0.3"
 	},
 	"private": true
